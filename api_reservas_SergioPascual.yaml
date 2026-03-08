@@ -1,0 +1,46 @@
+openapi: 3.0.0
+info:
+  title: API Sistema de Reservas - Sergio Pascual Molina
+  description: Documentación de la API para el Proyecto Intermodular de Reservas.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Servidor local de desarrollo
+
+paths:
+  /recursos:
+    get:
+      summary: Obtener lista de recursos
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              example:
+                - id: 1
+                  nombre: "Aula Magna"
+                  capacidad: 50
+  /reservas:
+    get:
+      summary: Listar todas las reservas
+      responses:
+        '200':
+          description: Lista de reservas recuperada
+    post:
+      summary: Crear una nueva reserva
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id_usuario: {type: integer}
+                id_recurso: {type: integer}
+                fecha: {type: string, format: date}
+      responses:
+        '201':
+          description: Reserva creada con éxito
+        '400':
+          description: Error en los datos enviados
